@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Vintage base --- */
+    body {
+      margin: 0;
+      font-family: 'Libre Baskerville', serif;
+      background: #f5efe6; /* warm creamy paper color */
+      color: #5a4631; /* deep brown */
+      min-height: 100vh;
+
+      /* Center container horizontally and vertically */
+      display: flex;
+      justify-content: center;  /* horizontally center */
+      align-items: center;      /* vertically center */
+      padding: 40px 60px;
+
+      /* Fade-in and slide-up animation */
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      max-width: 900px;
+      background: #fef9f4; /* off-white parchment */
+      border: 3px solid #a67c00; /* antique gold */
+      border-radius: 12px;
+      padding: 40px 50px;
+      box-shadow: 5px 8px 15px rgba(166,124,0,0.35);
+      box-sizing: border-box;
+
+      /* Vertically stacked and centered */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #a67c00;
+      text-align: center;
+      letter-spacing: 0.12em;
+      text-shadow: 1px 1px 0 #d6c48f;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Button container now vertically stacked, full width */
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .add-button, .transactions-button {
+      font-family: 'Libre Baskerville', serif;
+      background-color: #a67c00;
+      border: none;
+      color: #fff;
+      padding: 14px 0;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 3px 4px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .add-button:hover, .transactions-button:hover {
+      background-color: #c2a651;
+    }
+
+    /* Summary cards stacked vertically with spacing */
+    .dashboard-summary {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border-top: 1px solid #d6c48f;
+      padding-top: 32px;
+    }
+
+    .summary-card {
+      background-color: #f5efe6;
+      border: 2px solid #a67c00;
+      border-radius: 8px;
+      padding: 18px 30px;
+      box-shadow: inset 0 0 12px #d6c48f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #5a4631;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-family: 'Libre Baskerville', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+
+    .income {
+      color: #5a8f47; /* vintage green */
+    }
+
+    .expense {
+      color: #a14b3e; /* vintage brick red */
+    }
+
+    /* Chart button container now horizontal with space around */
+    .chart-button-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 36px;
+      margin-bottom: 12px;
+    }
+
+    .chart-button {
+      background: transparent;
+      border: 2px solid #a67c00;
+      color: #a67c00;
+      cursor: pointer;
+      font-family: 'Libre Baskerville', serif;
+      font-weight: 600;
+      padding: 10px 28px;
+      font-size: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 8px #d6c48f inset;
+      transition: all 0.3s ease;
+      user-select: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chart-button.active {
+      background-color: #a67c00;
+      color: #f5efe6;
+      box-shadow: 0 0 18px #c2a651;
+    }
+
+    /* Chart container changed to smaller box with vintage frame */
+    .chart-container {
+      width: 100%;
+      max-width: 850px;
+      height: 380px;
+      background: #fef9f4;
+      border: 2px solid #a67c00;
+      border-radius: 10px;
+      padding: 25px 40px;
+      box-shadow: 5px 5px 15px rgba(166,124,0,0.3);
+      box-sizing: border-box;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .chart-container.active {
+      display: block;
+    }
+
+    canvas {
+      background-color: #f5efe6;
+      border-radius: 6px;
+      box-shadow: inset 1px 1px 8px #d6c48f;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      body {
+        padding: 20px 30px;
+      }
+      .container {
+        padding: 30px 35px;
+        max-width: 100%;
+      }
+      .button-container {
+        max-width: 100%;
+      }
+      .summary-card {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+        font-size: 1.1rem;
+      }
+      .chart-container {
+        max-width: 100%;
+        height: 300px;
+        padding: 20px;
+      }
+      .chart-button-container {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .chart-button {
+        flex: 1 1 45%;
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💸Finance Dashboard 💻</h1>
+
+    <div class="button-container">
+      <a href="/add" class="add-button">+ New Transaction</a>
+      <a href="/transactions" class="transactions-button">Show Transactions</a>
+    </div>
+
+    <div class="dashboard-summary">
+      <div class="summary-card">
+        <h3>Total Transactions</h3>
+        <p><%= dashboardData.totalTransactions %></p>
+      </div>
+      <div class="summary-card">
+        <h3>Overall Income</h3>
+        <p class="income">₹<%= dashboardData.totalIncome %></p>
+      </div>
+      <div class="summary-card">
+        <h3>Overall Expenses</h3>
+        <p class="expense">₹<%= dashboardData.totalExpenses %></p>
+      </div>
+      <div class="summary-card">
+        <h3>Remaining Balance</h3>
+        <p>₹<%= dashboardData.balance %></p>
+      </div>
+    </div>
+
+    <div class="chart-button-container">
+      <button class="chart-button active" onclick="showChart('overall')">Overall</button>
+      <button class="chart-button" onclick="showChart('individual')">Individual</button>
+    </div>
+
+    <div class="chart-container active" id="overallChartContainer">
+      <canvas id="overallPieChart"></canvas>
+    </div>
+    <div class="chart-container" id="individualChartContainer">
+      <canvas id="individualBarChart"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const overallChartContainer = document.getElementById('overallChartContainer');
+    const individualChartContainer = document.getElementById('individualChartContainer');
+    const buttons = document.querySelectorAll('.chart-button');
+
+    function showChart(type) {
+      buttons.forEach(btn => btn.classList.remove('active'));
+      overallChartContainer.classList.remove('active');
+      individualChartContainer.classList.remove('active');
+
+      if (type === 'overall') {
+        buttons[0].classList.add('active');
+        overallChartContainer.classList.add('active');
+        fetchOverallSummaryData();
+      } else {
+        buttons[1].classList.add('active');
+        individualChartContainer.classList.add('active');
+        fetchIndividualSpendingDataByTitle();
+      }
+    }
+
+    let overallPieChartInstance, individualBarChartInstance;
+
+    function fetchOverallSummaryData() {
+      fetch('/api/all-transactions-summary')
+        .then(res => res.json())
+        .then(data => {
+          if (overallPieChartInstance) overallPieChartInstance.destroy();
+          const ctx = document.getElementById('overallPieChart').getContext('2d');
+          overallPieChartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Income', 'Expenses'],
+              datasets: [{
+                data: [data.totalIncome, data.totalExpenses],
+                backgroundColor: ['#5a8f47', '#a14b3e'],
+                borderWidth: 1
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                legend: { position: 'bottom', labels: { color: '#5a4631' } },
+                title: {
+                  display: true,
+                  text: 'Overall Breakdown',
+                  color: '#5a4631'
+                }
+              }
+            }
+          });
+        });
+    }
+
+    function fetchIndividualSpendingDataByTitle() {
+      fetch('/api/individual-transactions-by-title')
+        .then(res => res.json())
+        .then(data => {
+          if (individualBarChartInstance) individualBarChartInstance.destroy();
+          const ctx = document.getElementById('individualBarChart').getContext('2d');
+          individualBarChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: data.titles,
+              datasets: [
+                {
+                  label: 'Income (₹)',
+                  data: data.incomeAmounts,
+                  backgroundColor: '#5a8f47'
+                },
+                {
+                  label: 'Expense (₹)',
+                  data: data.expenseAmounts,
+                  backgroundColor: '#a14b3e'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  ticks: { color: '#5a4631' },
+                  grid: { color: '#a67c0020' }
+                },
+                x: {
+                  ticks: { color: '#5a4631' },
+                  grid: { color: '#a67c0020' }
+                }
+              },
+              plugins: {
+                legend: { labels: { color: '#5a4631' }, position: 'bottom' },
+                title: {
+                  display: true,
+                  text: 'Income and Expenses by Title',
+                  color: '#5a4631'
+                }
+              }
+            }
+          });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchOverallSummaryData();
+      showChart('overall');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gloock&family=Merriweather&display=swap');
+
+    /* Body & base */
+    body {
+      background-color: #f5f1e9; /* warm cream */
+      color: #4b3b2b; /* dark brown text */
+      font-family: 'Merriweather', serif;
+      margin: 40px 20px;
+      user-select: none;
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 2.5rem 3rem;
+      border: 1.5px solid #b19a6a; /* muted gold */
+      border-radius: 16px;
+      background-color: #faf5ec;
+      box-shadow: 6px 8px 15px #d7c9a7cc;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    /* Header */
+    h1 {
+      font-family: 'Gloock', serif;
+      font-size: 3rem;
+      text-align: center;
+      margin: 0;
+      padding-bottom: 0.6rem;
+      letter-spacing: 0.2em;
+      color: #755c34;
+      border-bottom: 3px solid #b19a6a;
+      user-select: text;
+    }
+
+    /* Button */
+    .add-button {
+      align-self: center;
+      background-color: #b19a6a;
+      color: #f5f1e9;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 2px 4px 8px #a6905d99;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: background-color 0.3s ease;
+      user-select: none;
+      font-family: 'Merriweather', serif;
+      min-width: 200px;
+    }
+    .add-button:hover, .add-button:focus {
+      background-color: #9e8749;
+      outline: none;
+      box-shadow: 2px 4px 15px #8f7a3fcc;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      font-size: 1.05rem;
+      font-family: 'Merriweather', serif;
+      background-color: #faf5ec;
+      box-shadow: inset 0 0 12px #d7c9a799;
+    }
+
+    thead tr {
+      background-color: #b19a6a;
+      color: #f5f1e9;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    th, td {
+      padding: 14px 20px;
+      text-align: center;
+      vertical-align: middle;
+      border-radius: 12px;
+      box-shadow: 2px 2px 8px #d7c9a7cc;
+      transition: background-color 0.3s ease;
+      cursor: default;
+      user-select: text;
+    }
+
+    tbody tr {
+      background-color: #fdf9f1;
+      box-shadow: 0 3px 6px #d7c9a744;
+      transition: box-shadow 0.25s ease;
+    }
+    tbody tr:hover {
+      box-shadow: 0 6px 14px #b19a6aaa;
+      background-color: #f6f1e2;
+    }
+
+    /* Alignments changes: text centered for all except title and description */
+    tbody tr td:nth-child(2), /* Title */
+    tbody tr td:nth-child(6)  /* Description */ {
+      text-align: left;
+      padding-left: 24px;
+      font-style: italic;
+      color: #755c34;
+    }
+
+    tbody tr td:nth-child(3) { /* Type */
+      text-transform: capitalize;
+      font-weight: 600;
+      color: #9e8749;
+    }
+
+    tbody tr td:nth-child(5) { /* Amount */
+      font-weight: 700;
+      color: #b19a6a;
+      font-size: 1.1rem;
+    }
+
+    /* Actions */
+    .actions a {
+      color: #755c34;
+      text-decoration: underline;
+      font-weight: 600;
+      margin: 0 10px;
+      user-select: none;
+      cursor: pointer;
+      font-style: normal;
+      transition: color 0.3s ease;
+    }
+    .actions a:hover, .actions a:focus {
+      color: #9e8749;
+      outline: none;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .container {
+        padding: 1.8rem 2rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .add-button {
+        width: 100%;
+        font-size: 1.1rem;
+        padding: 12px 20px;
+        min-width: unset;
+      }
+
+      table, thead tr, tbody tr, th, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tbody tr {
+        margin-bottom: 18px;
+        box-shadow: none;
+        background-color: transparent;
+      }
+
+      tbody tr td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        box-shadow: none;
+        background-color: #faf5ec;
+        margin-bottom: 8px;
+        border-radius: 10px;
+      }
+
+      tbody tr td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: 700;
+        text-align: left;
+        color: #b19a6a;
+        font-style: normal;
+      }
+
+      tbody tr td:nth-child(2),
+      tbody tr td:nth-child(6) {
+        text-align: right;
+        font-style: italic;
+        color: #755c34;
+      }
+
+      tbody tr td:nth-child(5) {
+        font-weight: 700;
+        color: #b19a6a;
+        font-size: 1.1rem;
+      }
+
+      .actions a {
+        margin: 0 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Expense Tracker</h1>
+    <button id="addTransactionButton" class="add-button">+ New Transaction</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (transactions && transactions.length > 0) { %>
+          <% transactions.forEach(transaction => { %>
+            <tr>
+              <td data-label="Date"><%= transaction.date %></td>
+              <td data-label="Title"><%= transaction.title %></td>
+              <td data-label="Type"><%= transaction.type %></td>
+              <td data-label="Category"><%= transaction.category %></td>
+              <td data-label="Amount"><%= transaction.amount %></td>
+              <td data-label="Description"><%= transaction.description %></td>
+              <td class="actions" data-label="Actions">
+                <a href="/edit/<%= transaction.id %>">Change</a>
+                <a href="/delete/<%= transaction.id %>">Remove</a>
+              </td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr>
+            <td colspan="7" style="text-align: center; font-style: italic; color: #a69a7d;">
+              No transactions found.
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

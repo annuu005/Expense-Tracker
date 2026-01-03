@@ -1,0 +1,126 @@
+/* Vintage base for the entire page */
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    margin: 0;
+    background-color: #f4ede2; /* Light parchment */
+    color: #5b4636; /* Dark brown text */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Vintage container with subtle texture and shadow */
+.login-container {
+    background: linear-gradient(145deg, #e6d9c3, #cdbfa6);
+    box-shadow: 5px 5px 15px #b39c75, -5px -5px 15px #f8f3e5;
+    border-radius: 12px;
+    width: 420px;
+    padding: 35px 30px 40px 30px;
+    border: 2px solid #a78b59;
+    text-align: center;
+    position: relative;
+    font-size: 18px;
+}
+
+/* Vintage heading with ornate style */
+.login-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #7b5e2d;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 0 #d6c8a8;
+}
+
+/* Form group with new layout */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Vintage labels */
+.form-group label {
+    font-weight: 600;
+    color: #6a5639;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+    font-size: 16px;
+}
+
+/* Inputs with vintage paper texture effect */
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1.8px solid #a78b59;
+    border-radius: 6px;
+    background-color: #f7f2e8;
+    color: #5b4636;
+    font-family: 'Georgia', serif;
+    box-shadow: inset 1px 1px 6px #d9ccb8;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus {
+    outline: none;
+    border-color: #7b5e2d;
+    box-shadow: 0 0 8px #b9985b;
+}
+
+/* Vintage style button */
+button {
+    background-color: #a78b59;
+    color: #f4ede2;
+    padding: 14px 22px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 2px 3px 6px #8f7543;
+    width: 100%;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.1em;
+}
+
+button:hover {
+    background-color: #7b5e2d;
+    box-shadow: 3px 5px 10px #6b5124;
+}
+
+/* Error message */
+.error-message {
+    color: #a94223; /* rustic red */
+    margin-top: 18px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 1px 1px #d9c1b0;
+}
+
+/* Register link */
+.register-link {
+    margin-top: 28px;
+    font-size: 15px;
+    color: #7b5e2d;
+    font-style: italic;
+    text-align: center;
+}
+
+.register-link a {
+    color: #a78b59;
+    text-decoration: underline dotted;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    color: #7b5e2d;
+    text-decoration: underline solid;
+}
